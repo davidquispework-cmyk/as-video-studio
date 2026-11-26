@@ -1,29 +1,105 @@
-:root { --fondo:#fbf7f2; --tarjeta:#fff; --texto:#2b2320; --tenue:#7a6d66; --acento:#b5476b; --verde:#1fa855; --linea:#eadfd6; }
+/* Kairos Boutique: ciruela, rubor, oro viejo y marfil. Pensado primero para el celular. */
+:root {
+  --ciruela: #4A1F3D; --ciruela-2: #6A2E57; --rubor: #EBCFCB; --oro: #B08A55;
+  --marfil: #F8F3EE; --tinta: #2B1F27; --suave: #76646F; --linea: #E7DCD9;
+  --blanco: #FFFFFF; --wa: #1F8A4C;
+  --display: "Cinzel", "Times New Roman", serif;
+  --script: "Great Vibes", "Brush Script MT", cursive;
+  --texto: "Jost", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
 * { box-sizing: border-box; }
-body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--fondo); color:var(--texto); }
-.cab { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 16px; max-width:1100px; margin:auto; }
-.cab h1 { margin:0; font-size:26px; color:var(--acento); }
-.cab p { margin:4px 0 0; color:var(--tenue); }
-.filtros { display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 12px; max-width:1100px; margin:auto; }
-.filtros input, .filtros select { flex:1 1 160px; padding:10px 12px; border:1px solid var(--linea); border-radius:10px; font-size:15px; background:#fff; }
-.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; padding:0 16px 24px; max-width:1100px; margin:auto; }
-.prenda { background:var(--tarjeta); border:1px solid var(--linea); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
-.foto { aspect-ratio:4/5; background:#f1e8e0; display:flex; align-items:center; justify-content:center; color:var(--tenue); font-size:13px; position:relative; }
-.foto img { width:100%; height:100%; object-fit:cover; }
-.agotado .foto::after { content:"AGOTADO"; position:absolute; inset:auto 0 0 0; background:rgba(43,35,32,.8); color:#fff; text-align:center; padding:6px; font-weight:700; font-size:12px; letter-spacing:.1em; }
-.info { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
-.info h2 { font-size:15px; margin:0; }
-.precio { font-weight:700; color:var(--acento); font-size:17px; }
-.meta { color:var(--tenue); font-size:12px; }
-select.mini { padding:6px 8px; border:1px solid var(--linea); border-radius:8px; font-size:13px; }
-button { font:inherit; cursor:pointer; border:0; border-radius:10px; }
-.pedir { margin-top:auto; background:var(--verde); color:#fff; padding:10px; font-weight:600; }
-.pedir:disabled { background:#bbb; cursor:not-allowed; }
-.secundario { background:#fff; border:1px solid var(--linea); padding:9px 12px; }
-.vacio, .pie { text-align:center; color:var(--tenue); padding:16px; }
+html, body { margin: 0; }
+body { background: var(--marfil); color: var(--tinta); font: 400 16px/1.5 var(--texto); }
+img { max-width: 100%; display: block; }
+button, input, select { font: inherit; }
+
+/* Cabecera */
+.cab { background: var(--ciruela); color: var(--marfil); padding-top: env(safe-area-inset-top, 0px); }
+.cab-in { max-width: 1100px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 26px max(16px, env(safe-area-inset-left, 0px));
+  display: grid; justify-items: center; text-align: center; gap: 8px; }
+.logo { width: min(330px, 86%); height: auto; }
+.lema { margin: 0; font: 400 1.7rem/1.2 var(--script); color: var(--rubor); }
+.lema cite { display: block; font: 500 .72rem/1.6 var(--texto); letter-spacing: .18em; text-transform: uppercase; color: var(--oro); font-style: normal; }
+.presenta { margin: 4px 0 0; max-width: 46ch; color: #E9DCE3; font-size: .95rem; }
+
+/* Filtros */
+.filtros { position: sticky; top: 0; z-index: 5; background: var(--marfil); border-bottom: 1px solid var(--linea); }
+.filtros-in { max-width: 1100px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
+#busca { width: 100%; padding: 11px 14px; border: 1px solid var(--linea); border-radius: 99px; background: var(--blanco); color: var(--tinta); }
+#busca:focus-visible, .chip:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chip { flex: none; border: 1px solid var(--linea); background: var(--blanco); color: var(--tinta); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ciruela); border-color: var(--ciruela); color: var(--marfil); }
+
+/* Rejilla de prendas */
+.rejilla { max-width: 1100px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 720px) { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+@media (min-width: 1000px) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.prenda { background: var(--blanco); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr;
+  cursor: pointer; text-align: left; padding: 0; color: inherit; }
+.prenda:hover .foto img { transform: scale(1.03); }
+.foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--marfil); }
+.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.insignia { position: absolute; top: 8px; left: 8px; background: var(--ciruela); color: var(--marfil); font: 600 .62rem/1 var(--texto);
+  letter-spacing: .12em; text-transform: uppercase; padding: 6px 8px; border-radius: 3px; }
+.insignia.oferta { background: var(--oro); }
+.mas-fotos { position: absolute; bottom: 8px; right: 8px; background: rgba(43, 31, 39, .72); color: var(--marfil); font-size: .72rem; padding: 3px 8px; border-radius: 99px; }
+.info { padding: 10px 12px 12px; display: grid; gap: 4px; align-content: start; }
+.info h2 { margin: 0; font: 500 .98rem/1.25 var(--texto); }
+.precio { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.precio b { font: 600 1.1rem/1.2 var(--texto); color: var(--ciruela-2); }
+.precio s { color: var(--suave); font-size: .85rem; }
+.colores { color: var(--suave); font-size: .82rem; }
+.agotado .foto img { filter: grayscale(.8); opacity: .6; }
+.agotado .insignia { background: var(--tinta); }
+
+.vacio { text-align: center; color: var(--suave); padding: 30px 16px; }
+.acciones { display: flex; justify-content: center; padding: 18px 16px 6px; }
+.secundario { border: 1px solid var(--ciruela); background: transparent; color: var(--ciruela); border-radius: 99px; padding: 10px 20px; cursor: pointer; }
+
+/* Pie */
+.pie { margin-top: 26px; background: var(--ciruela); color: var(--marfil); text-align: center; display: grid; justify-items: center; gap: 6px;
+  padding: 30px max(16px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.pie p { margin: 0; color: #E9DCE3; font-size: .9rem; }
+.sello { width: 96px; height: 96px; }
+
+/* Ficha de la prenda */
+.ficha { width: min(560px, 100%); max-height: 100%; margin: auto auto 0; padding: 0; border: 0; border-radius: 16px 16px 0 0; background: var(--blanco); color: var(--tinta); }
+@media (min-width: 720px) { .ficha { margin: auto; border-radius: 14px; max-height: 92vh; } }
+.ficha::backdrop { background: rgba(43, 31, 39, .55); }
+.cerrar { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: var(--tinta); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--marfil); }
+.galeria figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; position: relative; }
+.galeria img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.referencial { position: absolute; left: 10px; bottom: 10px; background: rgba(255, 255, 255, .9); color: var(--tinta); font-size: .72rem; padding: 3px 8px; border-radius: 99px; }
+.puntos { display: flex; justify-content: center; gap: 6px; padding: 10px 0 0; }
+.puntos button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--linea); cursor: pointer; }
+.puntos button[aria-current="true"] { background: var(--ciruela); }
+.ficha-info { padding: 12px 20px calc(20px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
+.ficha-info h2 { margin: 0; font: 600 1.3rem/1.25 var(--texto); }
+.ficha-info .precio b { font-size: 1.45rem; }
+.ficha-info p { margin: 0; }
+.ahorro { color: var(--oro); font-weight: 600; font-size: .9rem; }
+.opciones { display: grid; gap: 8px; }
+.opciones label { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+.opcion-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.detalles { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .92rem; }
+.detalles dt { color: var(--suave); }
+.detalles dd { margin: 0; }
+.pedir { display: block; text-align: center; background: var(--wa); color: #fff; text-decoration: none; font-weight: 600; padding: 14px; border-radius: 10px; }
+.pedir[aria-disabled="true"] { background: var(--suave); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .foto img { transition: none; } }
+
+/* Hoja para imprimir o guardar en PDF */
 @media print {
-  .filtros, #pdf, .pedir, select.mini, .pie { display:none !important; }
-  body { background:#fff; }
-  .rejilla { grid-template-columns:repeat(3,1fr); gap:10px; }
-  .prenda { break-inside:avoid; }
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+  .filtros, .acciones, .mas-fotos, .ficha { display: none !important; }
+  .cab, .pie { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rejilla { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 0; }
+  .prenda { break-inside: avoid; }
+  .pie { margin-top: 10px; }
 }

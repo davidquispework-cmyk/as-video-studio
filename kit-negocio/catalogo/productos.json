@@ -1,12 +1,84 @@
 {
-  "tienda": "Modas Mamá",
-  "eslogan": "Ropa bonita para cada día",
+  "tienda": "Kairos Boutique",
+  "lema": "Todo lo hizo hermoso en su tiempo",
+  "cita": "Eclesiastés 3:11",
+  "presentacion": "Ropa nueva, con etiqueta, a precios competitivos. Elige tu prenda y pídela por WhatsApp.",
   "whatsapp": "51999999999",
+  "ubicacion": "",
+  "horario": "",
   "moneda": "S/",
   "productos": [
-    {"id": "p001", "nombre": "Blusa de lino blanca", "categoria": "Blusas", "precio": 45, "tallas": ["S","M","L"], "colores": ["Blanco"], "foto": "", "agotado": false},
-    {"id": "p002", "nombre": "Vestido floral de verano", "categoria": "Vestidos", "precio": 79, "tallas": ["S","M","L","XL"], "colores": ["Rosa","Azul"], "foto": "", "agotado": false},
-    {"id": "p003", "nombre": "Pantalón jean clásico", "categoria": "Pantalones", "precio": 89, "tallas": ["28","30","32","34"], "colores": ["Azul"], "foto": "", "agotado": false},
-    {"id": "p004", "nombre": "Casaca de punto", "categoria": "Casacas", "precio": 99, "tallas": ["M","L"], "colores": ["Beige","Negro"], "foto": "", "agotado": true}
+    {
+      "id": "p001", "nombre": "Falda bordada guinda", "categoria": "Faldas",
+      "precio": 49.90, "oferta": 39.90, "etiqueta": "Oferta", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Guinda"],
+      "fotos": [{ "src": "fotos/p001.jpg" }],
+      "descripcion": "Falda larga con bordado de flores en el ruedo y cordón con cuentas de madera en la cintura.",
+      "detalles": { "Cintura": "Elástica fruncida", "Largo": "Largo" }
+    },
+    {
+      "id": "p002", "nombre": "Falda floreada con cinturón", "categoria": "Faldas",
+      "precio": 49.90, "oferta": null, "etiqueta": "Últimas unidades", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Celeste"],
+      "fotos": [{ "src": "fotos/p002.jpg" }],
+      "descripcion": "Falda con vuelo, estampado de flores y cinturón con hebilla. Fresca para el día a día.",
+      "detalles": { "Cintura": "Elástica atrás, con cinturón", "Corte": "Evasé" }
+    },
+    {
+      "id": "p003", "nombre": "Falda plisada", "categoria": "Faldas",
+      "precio": 44.90, "oferta": null, "etiqueta": "Últimas unidades", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Beige", "Palo rosa"],
+      "fotos": [{ "src": "fotos/p003.jpg" }],
+      "descripcion": "Falda plisada larga con mucho movimiento. Elegante para el culto, el trabajo o una reunión.",
+      "detalles": { "Cintura": "Elástica", "Corte": "Plisado" }
+    },
+    {
+      "id": "p004", "nombre": "Falda de vuelos con cordón", "categoria": "Faldas",
+      "precio": 40.00, "oferta": 34.90, "etiqueta": "Últimas unidades", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Café", "Vino", "Verde pacay"],
+      "fotos": [{ "src": "fotos/p004.jpg" }],
+      "descripcion": "Falda larga de tres vuelos con cordón para ajustar. Cómoda y ligera.",
+      "detalles": { "Cintura": "Elástica con cordón" }
+    },
+    {
+      "id": "p005", "nombre": "Falda satinada plisada", "categoria": "Faldas",
+      "precio": 44.90, "oferta": 39.90, "etiqueta": "Oferta", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Verde", "Lila"],
+      "fotos": [{ "src": "fotos/p005.jpg" }],
+      "descripcion": "Falda plisada de tela satinada con brillo suave. Ideal para ocasiones especiales.",
+      "detalles": { "Tela": "Satinada", "Cintura": "Elástica", "Corte": "Plisado" }
+    },
+    {
+      "id": "p006", "nombre": "Falda de gasa floreada", "categoria": "Faldas",
+      "precio": 64.90, "oferta": 54.90, "etiqueta": "Oferta", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Rosa bebé"],
+      "fotos": [{ "src": "fotos/p006.jpg" }],
+      "descripcion": "Falda amplia de gasa con flores pequeñas. Muy femenina y con mucho vuelo.",
+      "detalles": { "Tela": "Gasa", "Cintura": "Elástica" }
+    },
+    {
+      "id": "p007", "nombre": "Falda de tres tiempos", "categoria": "Faldas",
+      "precio": 44.90, "oferta": 39.90, "etiqueta": "Oferta", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Beige"],
+      "fotos": [{ "src": "fotos/p007.jpg" }],
+      "descripcion": "Falda de tres capas con volantes. Delicada y con caída suave.",
+      "detalles": { "Cintura": "Elástica" }
+    },
+    {
+      "id": "p008", "nombre": "Falda con botones y bolsillos", "categoria": "Faldas",
+      "precio": 44.90, "oferta": 39.90, "etiqueta": "Últimas unidades", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Azul marino", "Verde olivo", "Guinda", "Plomo"],
+      "fotos": [{ "src": "fotos/p008.jpg" }],
+      "descripcion": "Falda de tela acanalada con botones decorativos, dos bolsillos y vuelo en la parte de abajo.",
+      "detalles": { "Cintura": "Elástica", "Detalles": "Bolsillos y botones" }
+    },
+    {
+      "id": "p009", "nombre": "Falda estampada de hojas", "categoria": "Faldas",
+      "precio": 39.90, "oferta": 34.90, "etiqueta": "Últimas unidades", "agotado": false,
+      "tallas": ["Estándar"], "colores": ["Coral"],
+      "fotos": [{ "src": "fotos/p009.jpg" }],
+      "descripcion": "Falda larga con estampado de hojas en coral y blanco. Alegre y fresca.",
+      "detalles": { "Cintura": "Elástica ancha" }
+    }
   ]
 }

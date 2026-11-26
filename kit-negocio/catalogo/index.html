@@ -2,24 +2,61 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo</title>
-<meta name="description" content="Catálogo de ropa: precios, tallas y pedidos por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kairos Boutique</title>
+<meta name="description" content="Kairos Boutique: ropa nueva a precios competitivos. Mira el catálogo y pide por WhatsApp.">
+<meta name="theme-color" content="#4A1F3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="cab">
-  <div><h1 id="tienda">Catálogo</h1><p id="eslogan"></p></div>
-  <button id="pdf" class="secundario">Descargar en PDF</button>
+  <div class="cab-in">
+    <svg class="logo" viewBox="0 0 400 170" role="img" aria-label="Kairos Boutique">
+      <text x="205" y="88" text-anchor="middle" font-family="Cinzel, serif" font-weight="500" font-size="66" letter-spacing="10" fill="currentColor">KAIROS</text>
+      <line x1="120" y1="112" x2="182" y2="112" stroke="#B08A55" stroke-width="1.2"/>
+      <path transform="translate(200 112) scale(.8)" d="M0-10C1-1 1-1 10 0 1 1 1 1 0 10-1 1-1 1-10 0-1-1-1-1 0-10Z" fill="#B08A55"/>
+      <line x1="218" y1="112" x2="280" y2="112" stroke="#B08A55" stroke-width="1.2"/>
+      <text x="204" y="146" text-anchor="middle" font-family="Jost, sans-serif" font-weight="500" font-size="15" letter-spacing="9" fill="currentColor">BOUTIQUE</text>
+    </svg>
+    <p class="lema"><span id="lema"></span> <cite id="cita"></cite></p>
+    <p class="presenta" id="presentacion"></p>
+  </div>
 </header>
-<nav class="filtros">
-  <input id="busca" type="search" placeholder="Buscar prenda…">
-  <select id="categoria"><option value="">Todas las categorías</option></select>
-  <select id="talla"><option value="">Todas las tallas</option></select>
+
+<nav class="filtros" aria-label="Filtros">
+  <div class="filtros-in">
+    <input id="busca" type="search" placeholder="Buscar: plisada, floreada, guinda…" aria-label="Buscar prenda">
+    <div class="chips" id="chips"></div>
+  </div>
 </nav>
-<main id="rejilla" class="rejilla"></main>
+
+<main class="rejilla" id="rejilla"></main>
 <p id="vacio" class="vacio" hidden>No hay prendas con esos filtros.</p>
-<footer class="pie">Pedidos por WhatsApp · <span id="pie-tienda"></span></footer>
+
+<section class="acciones">
+  <button id="pdf" class="secundario" type="button">Descargar catálogo en PDF</button>
+</section>
+
+<footer class="pie">
+  <svg class="sello" viewBox="0 0 220 220" aria-hidden="true">
+    <defs><path id="aro" d="M110,110 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+    <circle cx="110" cy="110" r="104" fill="none" stroke="#B08A55" stroke-width="1.5"/>
+    <circle cx="110" cy="110" r="66" fill="none" stroke="#B08A55" stroke-width="1"/>
+    <text font-family="Jost, sans-serif" font-weight="500" font-size="13.5" letter-spacing="8.4" fill="currentColor"><textPath href="#aro">KAIROS · BOUTIQUE · MODA NUEVA ·</textPath></text>
+    <text x="110" y="134" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="72" fill="currentColor">K</text>
+  </svg>
+  <p id="datos-tienda"></p>
+  <p>Pedidos por WhatsApp · <span id="pie-tienda"></span></p>
+</footer>
+
+<dialog id="ficha" class="ficha" aria-labelledby="ficha-nombre">
+  <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div id="ficha-cuerpo"></div>
+</dialog>
+
 <script src="app.js"></script>
 </body>
 </html>
