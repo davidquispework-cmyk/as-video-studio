@@ -44,7 +44,7 @@
       "id": "p005", "nombre": "Falda satinada plisada", "categoria": "Faldas",
       "precio": 44.90, "oferta": 39.90, "etiqueta": "Oferta", "agotado": false,
       "tallas": ["Estándar"], "colores": ["Verde", "Lila"],
-      "fotos": [{ "src": "fotos/p005.jpg" }],
+      "fotos": [{ "src": "fotos/p005.jpg" }, { "src": "fotos/p005-2.jpg", "referencial": true }],
       "descripcion": "Falda plisada de tela satinada con brillo suave. Ideal para ocasiones especiales.",
       "detalles": { "Tela": "Satinada", "Cintura": "Elástica", "Corte": "Plisado" }
     },
