@@ -1,7 +1,7 @@
 # Teatro de Luces — mensajes para WhatsApp
 
-Se mandan dos imágenes: `invitacion_whatsapp.jpg` y `croquis_como_llegar.jpg`.
-Cambia [ENLACE DE GOOGLE MAPS] por el enlace real (en Google Maps: Compartir → Copiar enlace).
+Se mandan dos imágenes: `invitacion_whatsapp.jpg` y `croquis_como_llegar.jpg`, y el mensaje con el enlace de Maps.
+Cambia https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5 por el enlace real (en Google Maps: Compartir → Copiar enlace).
 
 ---
 
@@ -27,7 +27,7 @@ Cambia [ENLACE DE GOOGLE MAPS] por el enlace real (en Google Maps: Compartir →
 > 📅 Sábado 12 de diciembre
 > 🕝 2:30 pm
 > 📍 Calle César Vallejo 1080 (a 1 cuadra de Circunvalación, cerca a Polvos Rosados)
-> 🗺️ [ENLACE DE GOOGLE MAPS]
+> 🗺️ https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5
 >
 > 🍟🥤 Si vas por primera vez: *salchicono + refresco GRATIS*. Solo muestra esta imagen en la entrada y di quién te invitó 😉
 >
