@@ -1,7 +1,6 @@
 # Teatro de Luces — mensajes para WhatsApp
 
 Se mandan dos imágenes: `invitacion_whatsapp.jpg` y `croquis_como_llegar.jpg`, y el mensaje con el enlace de Maps.
-Cambia https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5 por el enlace real (en Google Maps: Compartir → Copiar enlace).
 
 ---
 
