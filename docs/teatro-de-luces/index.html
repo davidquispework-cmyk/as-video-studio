@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teatro de Luces</title>
+<meta name="claude:search" content="Página de invitación a un encuentro de adolescentes llamado Teatro de Luces, con el flyer, una cuenta regresiva hasta el sábado, botones para abrir la ubicación en el mapa e invitar a amigos por WhatsApp, un croquis y un vale de comida para mostrar en la entrada. Estilo oscuro de neón rosa, cian y amarillo, como un flyer de fiesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fiesta juvenil, cercana, directa: "¡este sábado tienes plan!"
+   IDEA: la página se comporta como el propio flyer de neón que se pasa de mano en mano
+   PICTURE: el flyer entero arriba, con un halo de luz rosa y cian
+   COLOUR and TYPE: negro noche, rosa neón, cian, amarillo vale; Archivo Black + Archivo
+   LAYOUT: una columna de celular; flyer, cuenta regresiva, dos botones grandes, vale, croquis */
+:root{color-scheme:dark;--bg:#0b0714;--card:#170f26;--ink:#f6f1ff;--mute:#b9aed0;--pink:#ff2fb3;--cyan:#22d8ff;--yel:#ffd21f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#3a0d4f 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:22px}
+h1,h2{font-family:"Archivo Black",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,44px);text-align:center}
+h1 span{color:var(--yel)}
+h2{font-size:24px}
+.flyer{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px #ff2fb355,0 0 40px #ff2fb366,0 0 90px #22d8ff33}
+.flyer img{display:block;width:100%;height:auto}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.count div{background:var(--card);border:1px solid #ffffff1a;border-radius:14px;padding:12px 4px}
+.count b{display:block;font:28px/1 "Archivo Black",sans-serif;color:var(--cyan);font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--mute)}
+.hoy{text-align:center;font:22px/1.2 "Archivo Black",sans-serif;color:var(--yel);margin:0}
+.btns{display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:16px;font:700 18px/1.2 Archivo,sans-serif;text-decoration:none;color:#14051f;border:0;cursor:pointer;padding:12px 18px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wa{background:#25d366}
+.map{background:var(--yel)}
+.copy{background:transparent;color:var(--ink);border:2px solid #ffffff40;min-height:50px;font-size:16px}
+.btn svg{width:24px;height:24px;flex:none}
+.datos{background:var(--card);border-radius:18px;padding:18px;border:1px solid #ffffff14;display:grid;gap:10px}
+.fila{display:flex;gap:12px;align-items:baseline}
+.fila dt{flex:0 0 76px;color:var(--mute);font-size:14px}
+.fila dd{margin:0;font-weight:700}
+dl{margin:0;display:grid;gap:8px}
+.vale{background:linear-gradient(135deg,#ff2fb322,#22d8ff22);border:2px dashed var(--yel);border-radius:18px;padding:16px;display:grid;gap:12px}
+.vale img{width:100%;height:auto;border-radius:12px;display:block}
+.vale p{margin:0}
+.vale strong{color:var(--yel)}
+.croquis img{width:100%;height:auto;border-radius:14px;display:block;margin-top:12px}
+.nota{color:var(--mute);font-size:14px;text-align:center;margin:0}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:#14051f;padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .25s}
+#aviso.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>¡Este sábado <span>tienes plan!</span></h1>
+
+  <div class="flyer"><img src="flyer.jpg" alt="Flyer de Teatro de Luces: encuentro de adolescentes, sábado 12 de diciembre a las 2:30 pm, calle César Vallejo 1080, entrada libre, vale por un salchicono y un refresco gratis" width="1212" height="1600"></div>
+
+  <section aria-label="Cuenta regresiva">
+    <div class="count" id="count">
+      <div><b id="d">–</b><small>días</small></div>
+      <div><b id="h">–</b><small>horas</small></div>
+      <div><b id="m">–</b><small>min</small></div>
+      <div><b id="s">–</b><small>seg</small></div>
+    </div>
+    <p class="hoy" id="hoy" hidden></p>
+  </section>
+
+  <div class="btns">
+    <a class="btn wa" id="wa" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
+      Invitar a un amigo por WhatsApp
+    </a>
+    <a class="btn map" href="https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+      Cómo llegar (Google Maps)
+    </a>
+    <button class="btn copy" id="copiar" type="button">Copiar el mensaje de invitación</button>
+  </div>
+
+  <section class="datos" aria-label="Datos del evento">
+    <h2>Teatro de Luces</h2>
+    <dl>
+      <div class="fila"><dt>Cuándo</dt><dd>Sábado 12 de diciembre, 2:30 pm</dd></div>
+      <div class="fila"><dt>Dónde</dt><dd>Calle César Vallejo 1080</dd></div>
+      <div class="fila"><dt>Referencia</dt><dd>A 1 cuadra de Circunvalación, cerca a Polvos Rosados</dd></div>
+      <div class="fila"><dt>Qué hay</dt><dd>Show de luces en vivo, premios y sorteos</dd></div>
+      <div class="fila"><dt>Entrada</dt><dd>Libre</dd></div>
+    </dl>
+    <p class="nota">Organiza: adolescentes TEENS de la Iglesia Luz y Verdad</p>
+  </section>
+
+  <section class="vale" aria-label="Vale">
+    <img src="vale.jpg" alt="Vale por 1 salchicono y 1 refresco gratis" width="1212" height="282">
+    <p><strong>¿Vienes por primera vez?</strong> Muestra esta pantalla o la imagen del flyer en la entrada y di quién te invitó. Te damos tu salchicono y tu refresco gratis, hasta agotar stock.</p>
+  </section>
+
+  <section class="croquis" aria-label="Croquis">
+    <h2>Croquis de referencia</h2>
+    <img src="croquis.jpg" alt="Croquis: la cancha deportiva está en la calle César Vallejo, entre C. Iranda y Venezuela, a una cuadra del Servicio Circunvalación Norte" width="1092" height="580" loading="lazy">
+  </section>
+
+  <p class="nota">Su amor que lo cambia todo 💜</p>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script>
+{
+  const FIN = new Date('2026-12-12T14:30:00-05:00').getTime();
+  const PAGINA = 'https://davidquispework-cmyk.github.io/as-video-studio/teatro-de-luces/';
+  const MSG = 'Oe, este sábado hay *Teatro de Luces* 💡 ¿vamos?\n📅 Sáb 12 dic · 2:30 pm\n📍 César Vallejo 1080: https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5\n🍟🥤 Si es tu primera vez, salchicono + refresco gratis' + (PAGINA ? '\n👉 ' + PAGINA : '');
+  document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(MSG);
+
+  const el = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  let timer = null;
+  const tick = () => {
+    let t = Math.max(0, FIN - Date.now());
+    if (t === 0) {
+      el('count').hidden = true; el('hoy').hidden = false;
+      el('hoy').textContent = Date.now() - FIN < 4 * 3600e3 ? '¡Ya empezó! Te esperamos 💡' : '¡Gracias por venir!';
+      clearInterval(timer); return;
+    }
+    const d = Math.floor(t / 864e5); t -= d * 864e5;
+    const h = Math.floor(t / 36e5); t -= h * 36e5;
+    const m = Math.floor(t / 6e4); t -= m * 6e4;
+    el('d').textContent = d; el('h').textContent = pad(h); el('m').textContent = pad(m); el('s').textContent = pad(Math.floor(t / 1e3));
+  };
+  tick(); timer = setInterval(tick, 1000);
+
+  const aviso = txt => { const a = el('aviso'); a.textContent = txt; a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 2200); };
+  el('copiar').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(MSG); aviso('Mensaje copiado ✅ pégalo en WhatsApp'); }
+    catch (e) { aviso('No se pudo copiar, usa el botón verde'); }
+  });
+}
+</script>
+</body>
+</html>

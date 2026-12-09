@@ -110,7 +110,7 @@ dl{margin:0;display:grid;gap:8px}
 {
   const FIN = new Date('2026-12-12T14:30:00-05:00').getTime();
   const PAGINA = 'https://claude.ai/artifact/3nuuoidRpcJqk5geHbLgnp';
-  const MSG = '🔥 *¡Este sábado tienes plan!* 🔥\n\n💡 *TEATRO DE LUCES*: show de luces, premios y sorteos 🎁\n📅 Sábado 12 de diciembre\n🕝 2:30 pm\n📍 Calle César Vallejo 1080 (a 1 cuadra de Circunvalación, cerca a Polvos Rosados)\n🗺️ https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5\n\n🍟🥤 Si vas por primera vez: *salchicono + refresco GRATIS*. Solo muestra la invitación en la entrada y di quién te invitó 😉\n\n¡Entrada libre! Vamos juntos 🙌' + (PAGINA ? '\n\n👉 Invitación: ' + PAGINA : '');
+  const MSG = 'Oe, este sábado hay *Teatro de Luces* 💡 ¿vamos?\n📅 Sáb 12 dic · 2:30 pm\n📍 César Vallejo 1080: https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5\n🍟🥤 Si es tu primera vez, salchicono + refresco gratis' + (PAGINA ? '\n👉 ' + PAGINA : '');
   document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(MSG);
 
   const el = id => document.getElementById(id);

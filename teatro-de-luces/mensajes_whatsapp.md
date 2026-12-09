@@ -18,19 +18,18 @@ Se mandan dos imágenes: `invitacion_whatsapp.jpg` y `croquis_como_llegar.jpg`, 
 
 ---
 
-## 2. Para que los adolescentes reenvíen a sus amigos
+## 2. Para que los adolescentes reenvíen a sus amigos (corto)
 
-> 🔥 *¡Este sábado tienes plan!* 🔥
->
-> 💡 *TEATRO DE LUCES*: show de luces, premios y sorteos 🎁
-> 📅 Sábado 12 de diciembre
-> 🕝 2:30 pm
-> 📍 Calle César Vallejo 1080 (a 1 cuadra de Circunvalación, cerca a Polvos Rosados)
-> 🗺️ https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5
->
-> 🍟🥤 Si vas por primera vez: *salchicono + refresco GRATIS*. Solo muestra esta imagen en la entrada y di quién te invitó 😉
->
-> ¡Entrada libre! Vamos juntos 🙌
+Con la imagen de la invitación, que ya lleva todos los datos:
+
+> Oe, este sábado hay *Teatro de Luces* 💡 ¿vamos?
+> 📅 Sáb 12 dic · 2:30 pm
+> 📍 César Vallejo 1080: https://maps.app.goo.gl/d6gW3u37ZhAz4Gwz5
+> 🍟🥤 Si es tu primera vez, salchicono + refresco gratis
+
+Versión aún más corta, solo con la imagen:
+
+> Oe, ¿vamos el sábado? Hay salchicono y refresco gratis 🍟🥤 Mira 👇
 
 ---
 
